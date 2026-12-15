@@ -214,6 +214,12 @@ export interface CardCorpusPrintedTextOfASet {
       flavor?: string | null;
     };
     /**
+     * On a Pokémon others evolve from: the names of the cards in its catalog that print "Evolves from" its name, each once, spelled as most of them print it. A Charmeleon's lists every Charizard card that evolves from Charmeleon (Charizard, Charizard ex, Mega Charizard X ex, …). It is the catalog's printed text read the other way round, so it grows as cards are added (https://pokemon.cardcorpus.com/v1/docs/guide.md#printed-text).
+     *
+     * Items: A card name, as printed.
+     */
+    evolvesTo?: string[];
+    /**
      * How the text is known: `agreed`, a blind read of the picture matches the text other transcriptions give on every part; `judged`, they differed and each difference was settled by a closer look at the picture; `picture`, only the picture read gives it; `source`, a card list gives it and it is not yet checked against the card (languages other than English).
      */
     checked: "agreed" | "judged" | "picture" | "source";

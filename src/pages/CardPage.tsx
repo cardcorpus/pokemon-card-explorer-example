@@ -12,6 +12,7 @@ import People from "../sections/People";
 import Pieces from "../sections/Pieces";
 import CardText from "../sections/CardText";
 import Play from "../sections/Play";
+import Legality from "../sections/Legality";
 
 // One card. It is already in the set's file, so no new request.
 // Each section below is one component in src/sections: comment a line out to drop it.
@@ -38,6 +39,8 @@ export default function CardPage() {
           <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
             <dt className="text-muted-foreground">Number</dt>
             <dd>{card.number?.printed}</dd>
+            <dt className="text-muted-foreground">Regulation mark</dt>
+            <dd>{card.regulationMark}</dd>
             <dt className="text-muted-foreground">Rarity</dt>
             <dd>{card.rarity}</dd>
             <dt className="text-muted-foreground">Artist</dt>
@@ -52,6 +55,7 @@ export default function CardPage() {
       <ErrorBoundary>
         <Suspense fallback={<p className="mt-10">Loading…</p>}>
           <CardText card={card} />
+          <Legality card={card} />
           <People card={card} />
           <Pieces card={card} />
           <Variants card={card} />

@@ -7,6 +7,7 @@ import CardPage from "./pages/CardPage";
 import PokemonPage from "./pages/PokemonPage";
 import ArtistPage from "./pages/ArtistPage";
 import CharacterPage from "./pages/CharacterPage";
+import PokemontcgIoPage from "./pages/PokemontcgIoPage";
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
               <Route path="/pokemon/:dex" element={<PokemonPage />} />
               <Route path="/artists/:artist" element={<ArtistPage />} />
               <Route path="/characters/:character" element={<CharacterPage />} />
+              <Route path="/pokemontcg-io/:id" element={<PokemontcgIoPage />} />
             </Routes>
           </Suspense>
         </ErrorBoundary>

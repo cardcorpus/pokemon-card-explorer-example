@@ -28,20 +28,20 @@ export type Catalog =
 /**
  * Every value of vocabulary.json's `setType`.
  */
-export type SetType = "expansion" | "deck" | "special_expansion" | "box" | "promo" | "tie_in" | "prize" | "energy";
+export type SetType = "expansion" | "deck" | "special_expansion" | "box" | "promo" | "prize" | "tie_in" | "energy";
 /**
  * Every value of vocabulary.json's `language`.
  */
 export type Language =
   | "ja"
   | "en"
-  | "ko"
   | "de"
   | "it"
+  | "ko"
   | "fr"
   | "es"
-  | "zh-Hant"
   | "pt"
+  | "zh-Hant"
   | "id"
   | "zh-Hans"
   | "th"

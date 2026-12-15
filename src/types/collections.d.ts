@@ -9,9 +9,9 @@
  * Every value of vocabulary.json's `distribution`.
  */
 export type Distribution =
+  | "program"
   | "product_promotion"
   | "event"
-  | "program"
   | "retailer_promotion"
   | "prize"
   | "campaign"
@@ -24,13 +24,13 @@ export type Distribution =
 export type Language =
   | "ja"
   | "en"
-  | "ko"
   | "de"
   | "it"
+  | "ko"
   | "fr"
   | "es"
-  | "zh-Hant"
   | "pt"
+  | "zh-Hant"
   | "id"
   | "zh-Hans"
   | "th"

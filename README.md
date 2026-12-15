@@ -22,6 +22,7 @@ Each page is one file in `src/pages`, with its route in `src/App.tsx`.
 | A Pokémon's cards | `PokemonPage.tsx` | `pokemon-cards/{catalog}/{dex}.json`, `pokemon.json` |
 | An artist's cards | `ArtistPage.tsx` | `artists/{catalog}/{id}.json`, `artists.json` |
 | A character's cards | `CharacterPage.tsx` | `characters/{catalog}/{id}.json`, `characters.json` |
+| Our card for a pokemontcg.io id: `/pokemontcg-io/base1-4` | `PokemontcgIoPage.tsx` | `ids/pokemontcg-io.json` |
 
 `src/api.ts` holds everything the app knows about the API: the base url, how an
 image id becomes an image url, and the types of every file.
@@ -48,7 +49,8 @@ comment the line out and the section is gone.
 
 | Line | Shows | Reads |
 | --- | --- | --- |
-| `<CardText card={card} />` | What the card prints, word for word: HP, attacks, abilities, trainer text, rules, weakness, flavor | the card's entry in `text/{set}.json` |
+| `<CardText card={card} />` | What the card prints, word for word: HP, attacks, abilities, trainer text, rules, weakness, flavor, and the cards that evolve from it | the card's entry in `text/{set}.json` |
+| `<Legality card={card} />` | Whether it may be played in Standard and Expanded today | `card.legality` |
 | `<Pieces card={card} />` | The halves of a LEGEND or quarters of a V-UNION, put together | `card.pieces` |
 | `<People card={card} />` | Links to the card's Pokémon, characters and artist | `card.species`, `card.characters`, `card.artists` |
 | `<Variants card={card} />` | Every version of the card: 1st Edition, reverse holo, stamped promos | `card.variants` |

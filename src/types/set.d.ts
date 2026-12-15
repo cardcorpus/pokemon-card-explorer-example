@@ -28,20 +28,20 @@ export type Catalog =
 /**
  * Every value of vocabulary.json's `setType`.
  */
-export type SetType = "expansion" | "deck" | "special_expansion" | "box" | "promo" | "tie_in" | "prize" | "energy";
+export type SetType = "expansion" | "deck" | "special_expansion" | "box" | "promo" | "prize" | "tie_in" | "energy";
 /**
  * Every value of vocabulary.json's `language`.
  */
 export type Language =
   | "ja"
   | "en"
-  | "ko"
   | "de"
   | "it"
+  | "ko"
   | "fr"
   | "es"
-  | "zh-Hant"
   | "pt"
+  | "zh-Hant"
   | "id"
   | "zh-Hans"
   | "th"
@@ -78,9 +78,9 @@ export type Edition =
  * Every value of vocabulary.json's `distribution`.
  */
 export type Distribution =
+  | "program"
   | "product_promotion"
   | "event"
-  | "program"
   | "retailer_promotion"
   | "prize"
   | "campaign"
@@ -95,6 +95,23 @@ export type SetLink = "merged_into" | "equivalent" | "subset_of" | "companion";
  * A card of the set: a card summary (`CardSummary`) with the rest of its fields.
  */
 export type Card = CardSummary & {
+  /**
+   * The regulation mark the card prints in its bottom corner, one capital letter ("D", "G"): Standard play goes by it (https://pokemon.cardcorpus.com/v1/docs/guide.md#regulation-marks). Absent where the card prints none (cards before Sword & Shield in English, before Sun & Moon in Japanese and the other Asian languages; basic Energy) or no source gives it yet.
+   */
+  regulationMark?: string;
+  /**
+   * Whether the card may be played in the Play! Pokémon Standard and Expanded formats today, by the official rules: its regulation mark or set, the reprint rule and the ban list (https://pokemon.cardcorpus.com/v1/docs/guide.md#format-legality). English cards and their translations (French, German, Italian, Spanish, Portuguese, Latin American Spanish, and old Dutch, Russian and Polish prints); the Japanese, Korean, Chinese, Thai and Indonesian catalogs have none yet.
+   */
+  legality?: {
+    /**
+     * legal, banned (legal by the other rules but on the ban list) or notLegal.
+     */
+    standard: "legal" | "banned" | "notLegal";
+    /**
+     * legal, banned (legal by the other rules but on the ban list) or notLegal.
+     */
+    expanded: "legal" | "banned" | "notLegal";
+  };
   /**
    * What we wrote about the card, for people to read (https://pokemon.cardcorpus.com/v1/docs/guide.md#descriptions).
    */
@@ -366,9 +383,9 @@ export type Rarity =
   | "Triple Rare (RRR)"
   | "Classic Collection"
   | "Hyper Rare"
+  | "ACE SPEC Rare"
   | "Pikachu Rare"
   | "Shiny Super Rare (SSR)"
-  | "ACE SPEC Rare"
   | "Character Rare (CHR)"
   | "Character Super Rare (CSR)"
   | "Prism Rare (PR)"
@@ -376,10 +393,10 @@ export type Rarity =
   | "Trainer Rare (TR)"
   | "Prism Rare"
   | "Triple Rare"
+  | "Radiant Rare"
   | "Gold Star"
   | "LEGEND"
   | "Radiant Rare (K)"
-  | "Radiant Rare"
   | "Shiny Ultra Rare"
   | "Shining Rare"
   | "Mega Hyper Rare"
@@ -418,10 +435,10 @@ export type Finish =
   | "stars"
   | "rotary"
   | "vertical_line_holo"
-  | "reverse_cosmos_holo"
   | "dusk_ball"
-  | "sheen_holo"
+  | "reverse_cosmos_holo"
   | "love_ball"
+  | "sheen_holo"
   | "friend_ball"
   | "quick_ball"
   | "team_rocket_logo_mirror_holo"
@@ -431,8 +448,8 @@ export type Finish =
   | "water_web_holo"
   | "sequin_holo"
   | "disco_holo"
-  | "lenticular"
   | "speckle_holo"
+  | "lenticular"
   | "glitter_holo"
   | "vertical_line_reverse_holo"
   | "starlight_holo"
@@ -453,10 +470,10 @@ export type Material =
  * Every value of vocabulary.json's `stamp`.
  */
 export type Stamp =
-  | "30th_anniversary_stamp"
   | "play_pokemon_stamp"
-  | "25th_anniversary_stamp"
+  | "30th_anniversary_stamp"
   | "prerelease"
+  | "25th_anniversary_stamp"
   | "gym_stamp"
   | "pikachu_silhouette_stamp"
   | "staff_prerelease"
@@ -480,20 +497,20 @@ export type Stamp =
   | "altaria_silhouette_stamp"
   | "latios_silhouette_stamp"
   | "miraidon_silhouette_stamp"
+  | "winner_stamp"
   | "melmetal_silhouette_stamp"
   | "turtwig_silhouette_stamp"
   | "zamazenta_silhouette_stamp"
   | "gimmighoul_silhouette_stamp"
   | "mabosstiff_silhouette_stamp"
-  | "winner_stamp"
   | "clefairy_silhouette_stamp"
+  | "event_organizer_logo"
   | "koraidon_silhouette_stamp"
   | "decidueye_silhouette_stamp"
   | "pokemon_tcg_gym_stamp"
   | "infernape_silhouette_stamp"
   | "mewtwo_silhouette_stamp"
   | "pokemon_center_stamp"
-  | "event_organizer_logo"
   | "extra_battle_day_stamp"
   | "1st_place_league_challenge_stamp"
   | "2nd_place_league_challenge_stamp"
@@ -568,6 +585,7 @@ export type Stamp =
   | "pokemon_card_game_design_contest_grand_prize_stamp"
   | "squirtle_silhouette_stamp"
   | "staff_state_championships_stamp"
+  | "whats_your_favorite_stamp"
   | "champion_world_championships_stamp"
   | "cobalion_silhouette_stamp"
   | "keldeo_silhouette_stamp"
@@ -591,6 +609,7 @@ export type Stamp =
   | "staff_championships_north_america_stamp"
   | "top_8_championships_north_america_stamp"
   | "ultra_ball_league_stamp"
+  | "world_championships_2025_stamp"
   | "asia_promo_stamp"
   | "champion_championships_europe_stamp"
   | "championships_europe_stamp"
@@ -598,10 +617,9 @@ export type Stamp =
   | "surging_sparks_stamp"
   | "top_8_championships_europe_stamp"
   | "w_stamp"
-  | "whats_your_favorite_stamp"
   | "world_championships_2023_stamp"
   | "world_championships_2024_stamp"
-  | "world_championships_2025_stamp"
+  | "world_championships_2026_stamp"
   | "challenge_pokemon_trainer_stamp"
   | "infinity_zone_stamp"
   | "korean_league_2026_stamp"
@@ -610,7 +628,6 @@ export type Stamp =
   | "pokemon_art_academy_stamp"
   | "temporal_forces_stamp"
   | "twilight_masquerade_stamp"
-  | "world_championships_2026_stamp"
   | "champion_championships_latin_america_stamp"
   | "champion_championships_oceania_stamp"
   | "champion_professor_program_stamp"
@@ -1474,6 +1491,7 @@ export type Stamp =
   | "lost_thunder_stamp"
   | "lppcollecting_stamp"
   | "lucario_mew_movie_stamp"
+  | "lucca_comics_games_stamp"
   | "mcdonalds_stamp"
   | "mega_festa_2026_stamp"
   | "mega_salamence_gym_battle_stamp"

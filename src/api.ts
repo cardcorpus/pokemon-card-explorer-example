@@ -15,6 +15,7 @@ import type { CardCorpusPricesOfASet } from "./types/prices";
 import type { CardCorpusPriceHistoryOfACard } from "./types/price-history";
 import type { CardCorpusPrintedTextOfASet } from "./types/text";
 import type { CardCorpusPlay } from "./types/play";
+import type { CardCorpusCardsForPokemontcgIoIds } from "./types/pokemontcg-io-ids";
 
 export const API = "https://pokemon.cardcorpus.com/v1";
 const PRICES = "https://prices.cardcorpus.com";
@@ -28,6 +29,7 @@ interface Files {
   "pokemon.json": CardCorpusPokemon;
   "artists.json": CardCorpusArtists;
   "characters.json": CardCorpusCharacters;
+  "ids/pokemontcg-io.json": CardCorpusCardsForPokemontcgIoIds;
   [set: `sets/${string}.json`]: CardCorpusSet;
   [painting: `paintings/${string}.json`]: CardCorpusPainting;
   [pokemon: `pokemon-cards/${string}.json`]: CardCorpusPokemonCards;

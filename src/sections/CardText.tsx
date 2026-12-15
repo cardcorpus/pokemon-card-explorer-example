@@ -6,12 +6,14 @@ import Section from "../components/Section";
 // abilities, attacks, trainer or energy text, rule boxes, weakness, resistance,
 // retreat and flavor text. It is the print, not how the card plays now: official
 // errata are in its play (the Play section). `checked` says how the text is known.
+// `evolvesTo` is the printed text read the other way round: the cards that print
+// "Evolves from" this one's name.
 // Energy symbols are written as {Fire}, {Colorless}. A GX or VSTAR attack prints
 // its mark beside its name, which the file gives as `label`.
 export default function CardText({ card }: { card: Card }) {
   const entry = useCardText(card);
   if (!entry) return null;
-  const { text, checked } = entry;
+  const { text, checked, evolvesTo } = entry;
   const stats = [
     text.stage,
     text.evolvesFrom && `Evolves from ${text.evolvesFrom}`,
@@ -34,6 +36,7 @@ export default function CardText({ card }: { card: Card }) {
           <Badge variant="outline">{checked === "source" ? "From card lists, not yet checked" : "Read off the card"}</Badge>
         </div>
         {stats.length > 0 && <p className="text-sm text-muted-foreground">{stats.join(" · ")}</p>}
+        {evolvesTo && <p className="text-sm text-muted-foreground">Evolves into {evolvesTo.join(", ")}</p>}
         {text.abilities?.map((ability) => (
           <p key={ability.name}>
             <span className="font-medium">{[ability.label, ability.name].filter(Boolean).join(": ")}</span> {ability.text}
