@@ -35,16 +35,16 @@ export type SetType = "expansion" | "deck" | "special_expansion" | "box" | "prom
 export type Language =
   | "ja"
   | "en"
+  | "fr"
   | "de"
   | "it"
   | "ko"
-  | "fr"
   | "es"
   | "pt"
   | "zh-Hant"
   | "id"
-  | "zh-Hans"
   | "th"
+  | "zh-Hans"
   | "es-419"
   | "ru"
   | "pl"
@@ -148,6 +148,27 @@ export interface CardCorpusSetsOfACatalog {
      * How many cards the set has in its `cards`; always present, 0 included.
      */
     cardCount: number;
+    /**
+     * Cards of other sets that came in this product too, a pointer to each variant: a Trainer Kit's own promos, whose printed numbers put them in the promo set. Each card is listed once, in the set its pointer names, and isn't in this set's `cards` or `cardCount`; add them for everything in the product. Absent where the set's `cards` are all of it.
+     */
+    alsoIncludes?: {
+      /**
+       * What the pointer points at: `variant`. index.json's `pointers` say where to find it (https://pokemon.cardcorpus.com/v1/docs/guide.md#pointers).
+       */
+      $kind: "variant";
+      /**
+       * The set's id (sets/{catalog}.json).
+       */
+      set: string;
+      /**
+       * The card's id, unique in its set.
+       */
+      card: string;
+      /**
+       * The variant's id, unique among its card's variants.
+       */
+      id: string;
+    }[];
     /**
      * When the set came out, as precisely as is known (https://pokemon.cardcorpus.com/v1/docs/guide.md#release-dates).
      */

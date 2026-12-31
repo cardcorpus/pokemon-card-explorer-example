@@ -1,8 +1,9 @@
 import { useParams } from "react-router-dom";
-import { imageUrl, useApi } from "../api";
+import { cardTotal, imageUrl, useApi } from "../api";
 import { Suspense } from "react";
 import CardGrid from "../components/CardGrid";
 import ErrorBoundary from "../components/ErrorBoundary";
+import AlsoIncludes from "../sections/AlsoIncludes";
 import SetLanguages from "../sections/SetLanguages";
 
 // One set and its cards. One request: sets/{catalog}/{slug}.json
@@ -10,6 +11,7 @@ import SetLanguages from "../sections/SetLanguages";
 // `backImage` is the back its cards share, where that is not the usual one.
 // `printedCode` is the set code and language mark its cards print ("PBL FR").
 // Above its cards, the sets in other languages it is linked to (src/sections/SetLanguages.tsx).
+// Below them, any cards of other sets that came in the same product (src/sections/AlsoIncludes.tsx).
 export default function SetPage() {
   const { catalog, slug } = useParams();
   const setId = `${catalog}/${slug}`;
@@ -27,7 +29,7 @@ export default function SetPage() {
         {set.name}
       </h1>
       <p className="mb-6 text-muted-foreground">
-        {set.released?.date} · {set.cardCount} cards{set.printedCode && ` · ${set.printedCode}`}
+        {set.released?.date} · {cardTotal(set)} cards{set.printedCode && ` · ${set.printedCode}`}
       </p>
       {set.description && (
         <div className="mb-8 max-w-prose space-y-3">
@@ -44,6 +46,12 @@ export default function SetPage() {
         </Suspense>
       </ErrorBoundary>
       <CardGrid cards={set.cards ?? []} />
+      {/* A few products also held cards of other sets: one more request, for the set they are from. */}
+      <ErrorBoundary>
+        <Suspense fallback={<p className="mt-8">Loading…</p>}>
+          <AlsoIncludes set={set} />
+        </Suspense>
+      </ErrorBoundary>
     </>
   );
 }

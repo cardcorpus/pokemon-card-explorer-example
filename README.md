@@ -17,7 +17,7 @@ Each page is one file in `src/pages`, with its route in `src/App.tsx`.
 | Page | File | Request |
 | --- | --- | --- |
 | The sets of a catalog | `SetsPage.tsx` | `index.json`, `sets/{catalog}.json` |
-| A set's cards, and its sets in other languages | `SetPage.tsx` | `sets/{catalog}/{slug}.json`, then `sets/{catalog}.json` for each language it links to |
+| A set's cards, its sets in other languages, and cards of other sets that came with it | `SetPage.tsx` | `sets/{catalog}/{slug}.json`, then `sets/{catalog}.json` for each language it links to, and the set file of any card it `alsoIncludes` |
 | A card | `CardPage.tsx` | none: the card is in the set's file |
 | A Pokémon's cards | `PokemonPage.tsx` | `pokemon-cards/{catalog}/{dex}.json`, `pokemon.json` |
 | An artist's cards | `ArtistPage.tsx` | `artists/{catalog}/{id}.json`, `artists.json` |
@@ -60,6 +60,10 @@ comment the line out and the section is gone.
 | `<Reprints card={card} />` | The same card printed again later, and what changed | `links.reprints`, `links.reprintOf` of the card's print in `paintings/{id}.json` |
 | `<Painting card={card} />` | Every print of the picture, grouped by the card it is on | `card.painting`, `paintings/{id}.json` |
 | `<Play card={card} />` | Every card that plays the same whatever its picture, and the official errata it follows | `card.play`, `plays/{id}.json` |
+
+The set page has two sections of its own, `SetLanguages.tsx` and
+`AlsoIncludes.tsx`. A set to try for the second:
+`/sets/english/sm-trainer-kit-alolan-sandslash`, a deck that held a promo card.
 
 Good cards to try: `/sets/english/base-set/4` (Charizard: seven variants,
 eight reprints) and `/sets/english/evolutions/11` (a different card with

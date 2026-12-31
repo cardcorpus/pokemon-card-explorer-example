@@ -54,6 +54,13 @@ export function parseSetId(set: string) {
   return { catalog, slug };
 }
 
+// How many cards a set came with: its own, and any of other sets in the same product.
+// `alsoIncludes` lists those by variant, so one card can be there twice: count it once.
+export function cardTotal(set: CardCorpusSet) {
+  const others = new Set(set.alsoIncludes?.map((variant) => `${variant.set}/${variant.card}`));
+  return set.cardCount + others.size;
+}
+
 // Fetch a JSON file once and remember it.
 // An optional file that isn't there, or doesn't arrive, gives undefined.
 const cache = new Map<string, Promise<unknown>>();
